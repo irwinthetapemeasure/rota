@@ -781,10 +781,12 @@ const STYLE = `<style>
   .cb { font-size:11.5px; font-weight:500; padding:1px 7px; border-radius:20px; background: var(--secondary-background-color); color: var(--secondary-text-color); }
   .cb.ok { background: rgba(46,106,82,.12); color: var(--primary-color); }
   .scrim { position:fixed; inset:0; background: rgba(20,26,22,.42); z-index:8; }
-  .drawer { position:fixed; top:0; right:0; height:100%; width:min(440px,96vw); background: var(--card-background-color); border-left:1px solid var(--divider-color); z-index:9; display:flex; flex-direction:column; box-shadow:-8px 0 24px rgba(0,0,0,.15); }
-  .dhd { display:flex; align-items:center; padding:16px; border-bottom:1px solid var(--divider-color); }
+  /* Safe-area insets: HA's own vars (set by the Companion app) or the browser's env(); take the larger. */
+  .drawer { --rota-sab: max(var(--safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px)); --rota-sat: max(var(--safe-area-inset-top, 0px), env(safe-area-inset-top, 0px));
+    position:fixed; top:0; right:0; bottom:0; height:100%; height:100dvh; max-height:100dvh; box-sizing:border-box; width:min(440px,96vw); background: var(--card-background-color); border-left:1px solid var(--divider-color); z-index:9; display:flex; flex-direction:column; box-shadow:-8px 0 24px rgba(0,0,0,.15); }
+  .dhd { flex:none; display:flex; align-items:center; padding:calc(16px + var(--rota-sat)) 16px 16px; border-bottom:1px solid var(--divider-color); }
   .dhd b { flex:1; font-size:17px; font-weight:550; color: var(--primary-text-color); }
-  .dbody { padding:16px; overflow-y:auto; flex:1; }
+  .dbody { padding:16px; overflow-y:auto; flex:1 1 auto; min-height:0; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
   .dbody label { display:block; font-size:12px; text-transform:uppercase; letter-spacing:.04em; color: var(--secondary-text-color); margin:16px 0 7px; font-weight:500; }
   .dbody label:first-child { margin-top:0; }
   .seg { display:flex; background: var(--secondary-background-color); border-radius:9px; padding:3px; gap:2px; }
@@ -801,7 +803,7 @@ const STYLE = `<style>
   .drow { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; }
   .drow b { font-weight:500; font-size:14.5px; color: var(--primary-text-color); }
   .drow .sub { font-size:12.5px; color: var(--secondary-text-color); margin-top:2px; }
-  .dft { display:flex; align-items:center; gap:10px; padding:14px 16px; border-top:1px solid var(--divider-color); }
+  .dft { flex:none; display:flex; align-items:center; gap:10px; padding:14px 16px calc(14px + var(--rota-sab)); background: var(--card-background-color); border-top:1px solid var(--divider-color); }
   .btn.primary { background: var(--primary-color); border-color: var(--primary-color); color:#fff; }
   .standwrap { margin:0 16px; border:1px solid var(--divider-color); border-radius:12px; overflow:hidden; }
   .standrow { display:flex; align-items:center; gap:12px; padding:11px 14px; border-top:1px solid var(--divider-color); cursor:pointer; }
